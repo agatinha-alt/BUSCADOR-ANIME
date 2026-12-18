@@ -1,0 +1,206 @@
+/* ===== PÁGINA ===== */
+
+/* :host é o próprio componente do Angular; usado para pintar o fundo da página inteira */
+:host {
+  display: block;            /* faz o componente ocupar a largura toda, como uma caixa */
+  min-height: 100vh;         /* altura mínima = 100% da altura da tela, para o fundo cobrir tudo */
+  background: #0f1117;       /* cor de fundo: cinza quase preto */
+  color: #e8e8ee;            /* cor padrão dos textos: cinza bem claro */
+}
+
+/* Caixa principal, que guarda todo o conteúdo */
+main {
+  max-width: 1000px;         /* largura máxima, para não esticar demais em telas grandes */
+  margin: 0 auto;            /* 0 em cima e embaixo; "auto" nos lados centraliza a caixa */
+  padding: 32px 16px;        /* espaço interno: 32px em cima e embaixo, 16px nos lados */
+  font-family: system-ui, sans-serif;  /* fonte do sistema; se faltar, usa uma sem serifa */
+  color: #e8e8ee;            /* texto claro também aqui, para os títulos herdarem */
+}
+
+/* ===== CABEÇALHO ===== */
+
+/* Título principal */
+h1 {
+  margin: 0;                 /* tira o espaço externo padrão do título */
+  font-size: 2rem;           /* tamanho da letra (2rem = 2x o tamanho padrão) */
+}
+
+/* Frase de apoio abaixo do título */
+.subtitulo {
+  margin: 4px 0 24px;        /* 4px em cima, 0 nos lados, 24px embaixo */
+  color: #9aa0b4;            /* cinza mais suave, para dar menos destaque */
+}
+
+/* ===== FORMULÁRIO DE BUSCA ===== */
+
+/* Formulário: deixa a caixa de texto e o botão lado a lado */
+form {
+  display: flex;             /* ativa o layout flexível: filhos ficam em linha */
+  gap: 8px;                  /* espaço de 8px entre a caixa e o botão */
+}
+
+/* Caixa de texto (só as que estão dentro do formulário) */
+form input {
+  flex: 1;                   /* ocupa todo o espaço que o botão deixar livre */
+  padding: 12px;             /* espaço interno, para o texto não colar na borda */
+  border: 1px solid #2a2f3d; /* borda fina de 1px, em cinza-azulado escuro */
+  border-radius: 8px;        /* cantos arredondados */
+  background: #1a1d29;       /* fundo da caixa, um pouco mais claro que o da página */
+  color: #e8e8ee;            /* cor do texto digitado: clara, para ler no fundo escuro */
+  font-size: 1rem;           /* tamanho padrão da letra */
+}
+
+/* Caixa de texto quando você clica nela (foco) */
+form input:focus {
+  outline: 2px solid #7c5cff; /* contorno roxo de 2px, para indicar que está ativa */
+}
+
+/* Botão "Buscar" */
+button {
+  padding: 12px 20px;        /* espaço interno: 12px em cima e embaixo, 20px nos lados */
+  border: 0;                 /* sem borda */
+  border-radius: 8px;        /* cantos arredondados */
+  background: #7c5cff;       /* fundo roxo */
+  color: white;              /* letra branca */
+  font-size: 1rem;           /* tamanho da letra */
+  cursor: pointer;           /* o cursor vira a mãozinha ao passar por cima */
+}
+
+/* Botão quando o mouse está em cima */
+button:hover {
+  background: #6a49f0;       /* roxo um pouco mais escuro, para dar retorno visual */
+}
+
+/* ===== FILTRO E MENSAGENS ===== */
+
+/* Caixinha "Ocultar conteúdo adulto" */
+.filtro {
+  display: block;            /* faz ocupar a linha toda, ficando abaixo do formulário */
+  margin: 14px 0;            /* 14px de espaço em cima e embaixo */
+  color: #9aa0b4;            /* cinza suave */
+}
+
+/* Mensagens de aviso ("Buscando...", erros etc.) */
+.mensagem {
+  color: #9aa0b4;            /* cinza suave */
+}
+
+/* ===== GRADE DE CARTÕES ===== */
+
+/* Caixa que organiza os cartões em colunas */
+.grade {
+  display: grid;             /* ativa o layout em grade (linhas e colunas) */
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                             /* cria quantas colunas couberem, cada uma com no mínimo 170px;
+                                o 1fr reparte o espaço que sobrar (isso deixa a página responsiva) */
+  gap: 20px;                 /* espaço de 20px entre os cartões */
+  margin-top: 16px;          /* afasta a grade do que vem antes */
+}
+
+/* ===== CARTÃO DE ANIME ===== */
+
+/* O cartão em si */
+article {
+  background: #1a1d29;       /* fundo do cartão */
+  border-radius: 12px;       /* cantos arredondados */
+  overflow: hidden;          /* corta o que passar dos cantos arredondados (como a imagem) */
+  padding-bottom: 12px;      /* espaço extra no fim do cartão */
+  transition: transform 0.2s, box-shadow 0.2s;
+                             /* anima a mudança de posição e de sombra em 0,2 segundo */
+}
+
+/* Cartão quando o mouse passa por cima */
+article:hover {
+  transform: translateY(-4px);  /* sobe 4px (o sinal negativo significa "para cima") */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+                             /* sombra: 0 de lado, 8px para baixo, 24px de desfoque, preto 50% transparente */
+}
+
+/* Caixa da capa; serve de base para posicionar a nota por cima */
+.capa {
+  position: relative;        /* permite que elementos filhos usem "absolute" em relação a ela */
+}
+
+/* Imagem da capa */
+img {
+  display: block;            /* remove o pequeno espaço vazio que o navegador deixa abaixo da imagem */
+  width: 100%;               /* ocupa toda a largura do cartão */
+  aspect-ratio: 2 / 3;       /* mantém a proporção de pôster (largura 2 para altura 3) */
+  object-fit: cover;         /* preenche a área cortando as sobras, sem distorcer a imagem */
+}
+
+/* Etiqueta com a nota, por cima da capa */
+.nota {
+  position: absolute;        /* tira a etiqueta do fluxo normal e a posiciona sobre a capa */
+  top: 8px;                  /* a 8px do topo da capa */
+  right: 8px;                /* a 8px da borda direita */
+  padding: 4px 8px;          /* espaço interno da etiqueta */
+  border-radius: 6px;        /* cantos arredondados */
+  background: rgba(0, 0, 0, 0.75);  /* fundo preto com 25% de transparência */
+  color: white;              /* texto branco, para ler sobre qualquer capa */
+  font-size: 0.85rem;        /* letra um pouco menor que o padrão */
+  font-weight: bold;         /* negrito */
+}
+
+/* Título do anime */
+h2 {
+  margin: 10px 12px 4px;     /* 10px em cima, 12px nos lados, 4px embaixo */
+  font-size: 0.95rem;        /* letra um pouco menor que o padrão */
+  color: #e8e8ee;            /* texto claro */
+  display: -webkit-box;      /* modo de caixa que permite limitar o número de linhas */
+  -webkit-line-clamp: 2;     /* mostra no máximo 2 linhas; o resto vira "..." */
+  line-clamp: 2;             /* versão padrão da linha acima, para compatibilidade */
+  -webkit-box-orient: vertical;  /* organiza as linhas de cima para baixo (necessário para o line-clamp) */
+  overflow: hidden;          /* esconde o texto que passar de 2 linhas */
+}
+
+/* Parágrafos dentro do cartão (número de episódios) */
+article p {
+  margin: 0 12px;            /* sem espaço em cima e embaixo; 12px nos lados */
+  color: #9aa0b4;            /* cinza suave */
+  font-size: 0.85rem;        /* letra menor */
+}
+/* ===== TÍTULO ANIMADO ===== */
+
+/* O título inteiro */
+.titulo {
+  font-size: 2.6rem;         /* letra maior que a padrão do h1 */
+  cursor: default;           /* mantém o cursor normal sobre o título */
+  transition: transform 0.3s, letter-spacing 0.3s;
+                             /* anima a mudança de tamanho e de espaçamento em 0,3 segundo */
+}
+
+/* A palavra "Anime", com cor em degradê que se move */
+.titulo span {
+  background: linear-gradient(90deg, #7c5cff, #ff5c9d, #ffb457, #7c5cff);
+                             /* degradê horizontal: roxo, rosa, laranja e volta ao roxo */
+  background-size: 300% 100%;  /* degradê 3x mais largo que a palavra, para poder deslizar */
+  -webkit-background-clip: text;  /* recorta o fundo no formato das letras */
+  background-clip: text;     /* versão padrão da linha acima */
+  color: transparent;        /* deixa a letra transparente para o degradê aparecer */
+  -webkit-text-fill-color: transparent;  /* garante a transparência no Chrome e no Safari */
+  animation: brilho 4s linear infinite;
+                             /* roda a animação "brilho": 4 segundos, velocidade constante, sem parar */
+}
+
+/* Animação: desliza o degradê para a esquerda, em ciclo */
+@keyframes brilho {
+  to { background-position: 300% 0; }  /* termina com o degradê deslocado uma volta completa */
+}
+
+/* Título quando o mouse passa por cima */
+.titulo:hover {
+  transform: scale(1.04);    /* cresce 4% */
+  letter-spacing: 2px;       /* afasta as letras 2px */
+}
+
+/* Brilho em volta de "Anime" quando o mouse passa */
+.titulo:hover span {
+  filter: drop-shadow(0 0 12px rgba(124, 92, 255, 0.8));
+                             /* sombra roxa difusa, que dá o efeito de brilho */
+}
+
+/* Respeita quem desativou animações no sistema (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  .titulo span { animation: none; }  /* desliga o movimento do degradê */
+}

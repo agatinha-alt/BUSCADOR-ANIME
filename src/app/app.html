@@ -1,0 +1,77 @@
+<main>
+    <!-- Conteúdo principal da página -->
+
+    <header>
+        <!-- Cabeçalho com o título e a frase de apoio -->
+
+        <!-- Título: "Anime" fica num span para ter cor animada -->
+        <h1 class="titulo">Buscador de <span>Anime</span></h1>
+
+        <p class="subtitulo">Pesquise um anime e veja nota e número de episódios.</p>
+        <!-- Frase explicativa, estilizada pela classe "subtitulo" no CSS -->
+    </header>
+
+
+    <form (submit)="$event.preventDefault(); buscar(campo.value)">
+        <!-- Formulário de busca. Ao enviar (botão ou Enter), impede a página de recarregar e chama buscar() com o texto digitado -->
+
+        <input #campo placeholder="Ex.: Hana Kimi">
+        <!-- Caixa de texto. O #campo dá um apelido a ela, e campo.value é o que foi digitado -->
+
+        <button type="submit">Buscar</button>
+        <!-- Botão que envia o formulário -->
+    </form>
+
+
+    <label class="filtro">
+        <!-- Rótulo da caixinha de filtro; clicar no texto também marca a caixinha -->
+
+        <input #adulto type="checkbox" [checked]="ocultarAdulto()" (change)="ocultarAdulto.set(adulto.checked)">
+        <!-- Caixinha de marcar. [checked] liga ao signal (marcada ou não); (change) atualiza o signal quando a pessoa clica -->
+
+        Ocultar conteúdo adulto
+        <!-- Texto exibido ao lado da caixinha -->
+    </label>
+
+    <p class="mensagem">{{ mensagem() }}</p>
+    <!-- Mostra a mensagem atual: "Buscando...", erro, aviso... Se estiver vazia, não aparece nada -->
+
+    @if (todos().length > 0 && animes().length === 0) {
+    <!-- Só aparece se a API trouxe resultados, mas o filtro escondeu todos -->
+
+    <p class="mensagem">Todos os resultados são conteúdo adulto e estão ocultos.</p>
+    <!-- Aviso explicando por que a lista está vazia -->
+
+    }
+
+    <div class="grade">
+        <!-- Caixa que organiza os cartões em colunas (a grade) -->
+
+        @for (anime of animes(); track anime.id) {
+        <!-- Repete o bloco para cada anime da lista; o track ajuda o Angular a identificar cada cartão -->
+
+
+        <article>
+            <!-- Um cartão de anime -->
+
+            <div class="capa">
+                <!-- Caixa da capa, que também serve de base para posicionar a nota por cima -->
+
+                <img [src]="anime.attributes.posterImage?.large" [alt]="anime.attributes.canonicalTitle" loading="lazy">
+                <!-- Imagem da capa em tamanho largo; o [alt] descreve a imagem (acessibilidade); lazy só baixa quando está perto de aparecer -->
+
+                <span class="nota">★ {{ nota(anime) }}</span>
+                <!-- Etiqueta com a nota, calculada pela função nota() do app.ts -->
+
+            </div>
+
+            <h2>{{ anime.attributes.canonicalTitle }}</h2>
+            <!-- Título do anime -->
+
+            <p>Episódios: {{ anime.attributes.episodeCount ?? '?' }}</p>
+            <!-- Número de episódios; se não houver informação, mostra "?" -->
+
+        </article>
+        }
+    </div>
+</main>

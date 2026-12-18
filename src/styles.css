@@ -1,0 +1,5 @@
+/* Estilo global: vale para a página inteira */
+body {
+  margin: 0;                 /* tira a margem branca padrão do navegador */
+  background: #0f1117;       /* fundo escuro */
+}

@@ -1,59 +1,39 @@
-# BuscadorAnime
+# Buscador de Anime
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Aplicação web para pesquisar animes por nome e ver capa, nota e número de episódios.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- Busca de animes pelo nome
+- Capa, nota e quantidade de episódios em cada cartão
+- Filtro para ocultar conteúdo adulto (ligado por padrão)
+- Layout responsivo, com tema escuro e título animado
 
-```bash
-ng serve
-```
+## Tecnologias
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular
+- TypeScript
+- HTML e CSS
+- API REST do [Kitsu](https://kitsu.docs.apiary.io)
 
-## Code scaffolding
+## O que pratiquei neste projeto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Consumo de API REST com `HttpClient`
+- Estado reativo com `signal` e `computed`
+- Controle de fluxo no template com `@if` e `@for`
+- Layout com CSS Grid e Flexbox
 
-```bash
-ng generate component component-name
-```
+## Como rodar
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Pré-requisito: [Node.js](https://nodejs.org) instalado.
 
-```bash
-ng generate --help
-```
+    git clone https://github.com/agatinha-alt/buscador-anime.git
+    cd buscador-anime
+    npm install
+    ng serve
 
-## Building
+Depois, abra http://localhost:4200 no navegador.
 
-To build the project run:
+## Autora
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Agtha Luiza Paranhos

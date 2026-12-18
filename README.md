@@ -36,8 +36,4 @@ Depois, abra http://localhost:4200 no navegador.
 
 ## Autora
 
-<<<<<<< HEAD
 Agtha Luiza Paranhos
-=======
-Agtha Luiza Paranhos
->>>>>>> fefd32d9603c7079095f4f3d18851f685c09e34f
